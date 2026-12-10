@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spatial-harness.github.io/sitemap.xml

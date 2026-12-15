@@ -1335,6 +1335,15 @@ footer .contact { user-select: all; color: var(--ink-2); font-weight: 500; }
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3v10l8.5-5z" fill="currentColor"/></svg>
         Try Live Demo
       </a>
+      <a class="btn" href="https://colab.research.google.com/github/tmlr-group/Spatial-Harness/blob/main/spatial_harness/examples/colab_demo.ipynb" target="_blank" rel="noopener">
+        Colab
+      </a>
+      <a class="btn" href="https://huggingface.co/spaces/Aboriginer/Spatial-Harness" target="_blank" rel="noopener">
+        HF Space
+      </a>
+      <a class="btn" href="https://github.com/tmlr-group/Spatial-Harness/tree/main/spatial_harness/examples/mcp_server" target="_blank" rel="noopener">
+        MCP Server
+      </a>
       <a class="btn" href="#cite">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 3.5h4v4H4.5L3 11M9 3.5h4v4h-2.5L9 11"/></svg>
         BibTeX
@@ -1586,7 +1595,50 @@ footer .contact { user-select: all; color: var(--ink-2); font-weight: 500; }
   </div>
 </section>
 
-<section class="block band-alt" id="cite" aria-labelledby="cite-title">
+<section class="block band-alt" id="interactive-demo" aria-labelledby="interactive-demo-title">
+  <div class="frame">
+    <div class="sec-head is-centered reveal">
+      <p class="eyebrow">5 Authentic MindCube Cases · Zero-Config</p>
+      <h2 id="interactive-demo-title">Explore More MindCube Walkthroughs</h2>
+      <p class="sec-lede">Switch across 5 real MindCube TinyBench multi-view scenes (Among &amp; Rotation) to inspect how photos compile into camera poses, how the agent executes stateful MuJoCo Python calls, or launch the live MuJoCo REPL in Colab / MCP.</p>
+    </div>
+    <div class="reveal" style="margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid rgba(15,23,42,0.08);background:#fff">
+      <iframe
+        id="mindcube-demo-frame"
+        src="demo/index.html?embed=1"
+        title="Spatial Harness Interactive MindCube MuJoCo Walkthrough"
+        style="width:100%;height:1250px;border:0;display:block"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const frame = document.getElementById("mindcube-demo-frame");
+  if (!frame) return;
+  function syncHeight() {
+    try {
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      if (doc && doc.body) {
+        const h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+        if (h > 400) frame.style.height = (h + 24) + "px";
+      }
+    } catch (_) {}
+  }
+  frame.addEventListener("load", () => {
+    syncHeight();
+    try {
+      const doc = frame.contentDocument || frame.contentWindow.document;
+      if (doc && "ResizeObserver" in window) {
+        new ResizeObserver(syncHeight).observe(doc.body);
+      }
+    } catch (_) {}
+  });
+})();
+</script>
+
+<section class="block band-light" id="cite" aria-labelledby="cite-title">
   <div class="frame">
     <div class="sec-head reveal">
       <p class="eyebrow">BibTeX</p>
